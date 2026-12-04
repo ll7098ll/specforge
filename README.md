@@ -1,14 +1,62 @@
-# SpecForge (`specforge`)
+<div align="center">
 
-**Autonomous 7-Role Multi-Agent Python Software Factory — Subprocess Self-Healing, AST Mutation Testing & Empirical Big-O Profiler**
+![SpecForge Banner](./docs/assets/banner.svg)
 
-`SpecForge`는 자연어 요구사항을 형식 명세(`SpecContract`)로 분해하고, 적대적 테스트 스위트(`Adversarial Pytest`)를 생성한 뒤, **실제 격리된 Python 서브프로세스 샌드박스**에서 다음 3단계를 자율적으로 수행하는 멀티 에이전트 소프트웨어 팩토리입니다.
+# SpecForge
 
-1. **Phase 1 — Self-Healing Code Synthesis**: 테스트가 100% 통과할 때까지 `ReviewerAgent`가 Traceback/AST를 진단하고 `CoderAgent`가 `Unified Diff` 패치를 반복 생성합니다.
-2. **Phase 2 — AST Mutation Testing & QA Self-Hardening**: 검증된 코드의 Python AST를 `ast.NodeTransformer`로 강제 변이(Mutants)시켜 기존 테스트 스위트의 사각지대(`SURVIVED` 돌연변이)를 찾아내고, `QAAgent`가 **Killer Test**를 자동 합성해 Mutation Score 100%를 달성합니다.
-3. **Phase 3 — Empirical Big-O & Memory Profiling (`tracemalloc`)**: 입력 규모 $N \in [100, 200, 400, 800]$ 스케일링 벤치마크를 실행해 로그-로그 회귀 기울기($\alpha$)로 $O(N)$ vs $O(N^2)$ 시간 복잡도와 피크 힙 메모리(KiB)를 실측 검증합니다.
+**명세 분해 · 적대적 Pytest · 서브프로세스 자가 치유 · AST 변이 테스트 · Big-O 프로파일링 자율 멀티 에이전트 팩토리**  
+*Autonomous 7-Role Multi-Agent Python Software Factory with Self-Healing & Mutation Testing*
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![Agents](https://img.shields.io/badge/Agents-7_Specialized_Roles-7C3AED?style=flat-square) ![Quality](https://img.shields.io/badge/Quality-AST_Mutation_&_Big-O-059669?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square)](./LICENSE)
+
+[✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+
+</div>
 
 ---
+
+## ✨ 핵심 기능
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="7역할 자율 멀티 에이전트 파이프라인" />
+      <strong>7역할 자율 멀티 에이전트 파이프라인</strong><br/><br/>
+      요구사항을 형식 명세(`SpecContract`)로 분해하고 설계·구현·검증·리팩터링을 전담 에이전트가 협업 수행합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="적대적 Pytest & 서브프로세스 자가 치유" />
+      <strong>적대적 Pytest & 서브프로세스 자가 치유</strong><br/><br/>
+      경계값·예외를 집요하게 공격하는 테스트를 생성하고, 격리된 서브프로세스 실행 로그를 분석해 코드를 자가 수복합니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="AST 기반 변이 테스트 (Mutation Testing)" />
+      <strong>AST 기반 변이 테스트 (Mutation Testing)</strong><br/><br/>
+      소스 코드 AST에 의도적 결함을 주입해 테스트 스위트의 실제 결함 탐지력(Mutation Score)을 정량 검증합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="실증적 Big-O 시간 복잡도 프로파일러" />
+      <strong>실증적 Big-O 시간 복잡도 프로파일러</strong><br/><br/>
+      입력 크기 증가에 따른 실제 실행 시간을 계측해 알고리즘이 명세된 성능 예산을 충족하는지 자동 검증합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 아키텍처 및 워크플로
+
+<div align="center">
+
+![SpecForge Architecture & Workflow](./docs/assets/architecture.svg)
+
+</div>
+
+---
+
+## 📖 상세 안내 및 가이드
 
 ## 1. 아키텍처 & 에이전트 파이프라인
 

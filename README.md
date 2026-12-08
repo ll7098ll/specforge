@@ -7,9 +7,9 @@
 **명세 분해 · 적대적 Pytest · 서브프로세스 자가 치유 · AST 변이 테스트 · Big-O 프로파일링 자율 멀티 에이전트 팩토리**  
 *Autonomous 7-Role Multi-Agent Python Software Factory with Self-Healing & Mutation Testing*
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![Agents](https://img.shields.io/badge/Agents-7_Specialized_Roles-7C3AED?style=flat-square) ![Quality](https://img.shields.io/badge/Quality-AST_Mutation_&_Big-O-059669?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square)](./LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![Agents](https://img.shields.io/badge/Agents-7_Specialized_Roles-7C3AED?style=flat-square) ![Quality](https://img.shields.io/badge/Quality-AST_Mutation_%26_Big--O-059669?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square)](./LICENSE)
 
-[✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+[✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-및-실행-방법) · [📁 프로젝트 구조](#-프로젝트-구조)
 
 </div>
 
@@ -22,7 +22,7 @@
     <td width="50%" valign="top">
       <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="7역할 자율 멀티 에이전트 파이프라인" />
       <strong>7역할 자율 멀티 에이전트 파이프라인</strong><br/><br/>
-      요구사항을 형식 명세(`SpecContract`)로 분해하고 설계·구현·검증·리팩터링을 전담 에이전트가 협업 수행합니다.
+      요구사항을 형식 명세(<code>SpecContract</code>)로 분해하고 설계·구현·검증·리팩터링을 전담 에이전트가 협업 수행합니다.
     </td>
     <td width="50%" valign="top">
       <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="적대적 Pytest & 서브프로세스 자가 치유" />
@@ -46,7 +46,7 @@
 
 ---
 
-## 🏗️ 아키텍처 및 워크플로
+## 🔄 아키텍처 및 워크플로
 
 <div align="center">
 
@@ -56,9 +56,7 @@
 
 ---
 
-## 📖 상세 안내 및 가이드
-
-## 1. 아키텍처 & 에이전트 파이프라인
+## 🧩 에이전트 파이프라인 상세
 
 ```
 [1. ARCHITECT] ──(SpecContract & Invariants)──▶ [2. QA AGENT]
@@ -77,7 +75,7 @@
 
 ---
 
-## 2. 내장 엔지니어링 미션 (4종)
+## 🧪 내장 엔지니어링 미션 (4종)
 
 | Mission ID | 주제 | Self-Healing | AST Mutation Hardening | Big-O Speedup ($N=800$) |
 | :--- | :--- | :---: | :---: | :---: |
@@ -88,7 +86,7 @@
 
 ---
 
-## 3. 설치 및 실행 방법
+## 🚀 빠른 시작 및 실행 방법
 
 ```bash
 # 1. 전체 유닛·통합 테스트 실행 (Self-Healing + AST Mutation + Big-O Profiler)
@@ -102,4 +100,27 @@ python3 -m specforge.cli --all
 
 # 4. 로컬 API 및 웹 워크벤치 서버 실행 (http://127.0.0.1:8765)
 python3 -m specforge.server
+```
+---
+
+## 📁 프로젝트 구조
+
+```text
+specforge/
+├── pyproject.toml              # 패키지 메타데이터 및 CLI 엔트리포인트
+├── README.md
+├── LICENSE
+├── docs/assets/                # 배너, 아키텍처 다이어그램, 기능 아이콘
+├── specforge/
+│   ├── __init__.py
+│   ├── cli.py                  # CLI 실행 진입점
+│   ├── agents.py               # 명세 분해 · 구현 · 테스트 멀티 에이전트
+│   ├── orchestrator.py         # 자가 치유(Self-Healing) 루프 오케스트레이터
+│   ├── sandbox.py              # 격리된 서브프로세스 검증 샌드박스
+│   ├── mutator.py              # AST 변이 테스트(Mutation Testing) 엔진
+│   ├── profiler.py             # 경험적 시간 복잡도(Big-O) 프로파일러
+│   ├── models.py               # 데이터 및 리포트 모델
+│   └── server.py               # 실행 결과 웹 대시보드 서버
+└── tests/
+    └── test_specforge.py       # 단위·통합 검증 테스트
 ```

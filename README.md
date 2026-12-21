@@ -7,7 +7,7 @@
 **명세 분해 · 적대적 Pytest · 서브프로세스 자가 치유 · AST 변이 테스트 · Big-O 프로파일링 자율 멀티 에이전트 팩토리**  
 *Autonomous 7-Role Multi-Agent Python Software Factory with Self-Healing & Mutation Testing*
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![Agents](https://img.shields.io/badge/Agents-7_Specialized_Roles-7C3AED?style=flat-square) ![Quality](https://img.shields.io/badge/Quality-AST_Mutation_%26_Big--O-059669?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square)](./LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![Agents](https://img.shields.io/badge/Agents-7_Specialized_Roles-7C3AED?style=flat-square) ![Quality](https://img.shields.io/badge/Quality-AST_Mutation_%26_Big--O-059669?style=flat-square) [![CI](https://github.com/ll7098ll/specforge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ll7098ll/specforge/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square)](./LICENSE)
 
 [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-및-실행-방법) · [📁 프로젝트 구조](#-프로젝트-구조)
 
@@ -25,8 +25,8 @@
       요구사항을 형식 명세(<code>SpecContract</code>)로 분해하고 설계·구현·검증·리팩터링을 전담 에이전트가 협업 수행합니다.
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="적대적 Pytest & 서브프로세스 자가 치유" />
-      <strong>적대적 Pytest & 서브프로세스 자가 치유</strong><br/><br/>
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="적대적 Pytest &amp; 서브프로세스 자가 치유" />
+      <strong>적대적 Pytest &amp; 서브프로세스 자가 치유</strong><br/><br/>
       경계값·예외를 집요하게 공격하는 테스트를 생성하고, 격리된 서브프로세스 실행 로그를 분석해 코드를 자가 수복합니다.
     </td>
   </tr>
@@ -88,6 +88,8 @@
 
 ## 🚀 빠른 시작 및 실행 방법
 
+외부 의존성 없이 Python 3.10+ 표준 라이브러리만으로 실행됩니다.
+
 ```bash
 # 1. 전체 유닛·통합 테스트 실행 (Self-Healing + AST Mutation + Big-O Profiler)
 python3 -m unittest discover -s tests -v
@@ -100,16 +102,23 @@ python3 -m specforge.cli --all
 
 # 4. 로컬 API 및 웹 워크벤치 서버 실행 (http://127.0.0.1:8765)
 python3 -m specforge.server
+
+# (선택) CLI 엔트리포인트 설치 후 실행
+pip install -e .
+specforge --all
+specforge-server
 ```
+
 ---
 
 ## 📁 프로젝트 구조
 
 ```text
 specforge/
-├── pyproject.toml              # 패키지 메타데이터 및 CLI 엔트리포인트
+├── pyproject.toml              # 패키지 메타데이터 및 CLI 엔트리포인트 (specforge, specforge-server)
 ├── README.md
 ├── LICENSE
+├── .github/workflows/ci.yml    # Python 3.11/3.12 자동 테스트 및 TUI 스모크 체크 CI
 ├── docs/assets/                # 배너, 아키텍처 다이어그램, 기능 아이콘
 ├── specforge/
 │   ├── __init__.py
@@ -122,5 +131,11 @@ specforge/
 │   ├── models.py               # 데이터 및 리포트 모델
 │   └── server.py               # 실행 결과 웹 대시보드 서버
 └── tests/
-    └── test_specforge.py       # 단위·통합 검증 테스트
+    └── test_specforge.py       # 단위·통합 검증 테스트 (8건)
 ```
+
+---
+
+## 📄 라이선스
+
+이 프로젝트는 [MIT License](./LICENSE)에 따라 배포됩니다.
